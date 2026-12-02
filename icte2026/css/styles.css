@@ -111,14 +111,18 @@ a:hover {
 
 .site-nav ul {
   list-style: none;
-  display: flex;
-  gap: 10px;
   padding: 0;
   margin: 0;
+}
+
+.site-nav > ul {
+  display: flex;
+  gap: 10px;
   align-items: center;
 }
 
-.site-nav a {
+.site-nav a,
+.publication-menu summary {
   font-weight: 600;
   color: var(--text);
   padding: 10px 12px;
@@ -128,9 +132,58 @@ a:hover {
 }
 
 .site-nav a:hover,
-.site-nav a.active {
+.site-nav a.active,
+.publication-menu summary:hover,
+.publication-menu summary.active,
+.publication-menu[open] summary {
   background: var(--accent);
   color: var(--primary-dark);
+}
+
+.publication-menu {
+  position: relative;
+}
+
+.publication-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.publication-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.publication-menu summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: 0.5em;
+  vertical-align: 0.2em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.publication-menu[open] summary::after {
+  vertical-align: 0;
+  transform: rotate(225deg);
+}
+
+.site-nav .publication-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.publication-links a {
+  display: block;
 }
 
 .site-nav a.lang-switch {
@@ -875,6 +928,9 @@ ul {
     background: var(--white);
     border-bottom: 1px solid var(--border);
     padding: 10px 4%;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
     display: none;
   }
 
@@ -882,10 +938,25 @@ ul {
     display: block;
   }
 
-  .site-nav ul {
+  .site-nav > ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+
+  .site-nav .publication-links {
+    position: static;
+    width: auto;
+    margin-inline-start: 12px;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .publication-links a {
+    white-space: normal;
   }
 
   .site-nav a.lang-switch {
